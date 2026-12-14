@@ -12,7 +12,7 @@ server:
   logLevel: "info"
   logFile: "console"
 
-  authSecret: "9pM4PbV24WHHa5j1Ss2pLWlyjSaelMD7UmiWt7sOBoA"
+  authSecret: "REPLACE_ME"  # generate: openssl rand -base64 32
   dataDir: "/var/lib/netbird"
 
   auth:
@@ -32,4 +32,4 @@ server:
 
   store:
     engine: "sqlite"
-    encryptionKey: "s0OBkUbkZHsr/dWVOEHQ/5Ygcny8MZXU5052+UwaFCY="
+    encryptionKey: "REPLACE_ME"  # generate: openssl rand -base64 32

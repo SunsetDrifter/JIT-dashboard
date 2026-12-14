@@ -21,17 +21,27 @@ docker run --rm -v "$PWD":/app -v /app/node_modules -w /app \
 docker build -f docker/Dockerfile -t jit-dashboard:local .
 ```
 
-**3. Start the stack:**
+**3. Set the local secrets.** `local-stack/config.yaml` ships with `REPLACE_ME`
+for `authSecret` and `store.encryptionKey`. Generate a value for each and paste
+it in (do not commit the result):
+
+```bash
+openssl rand -base64 32
+```
+
+**4. Start the stack:**
 
 ```bash
 docker compose -f local-stack/docker-compose.yml up -d
 ```
 
-**4. Browse to** http://localhost
+**5. Browse to** http://localhost
 
 ## Notes
 
-- SQLite data is stored in the `nb_data` Docker volume.
+- SQLite data is stored in the `nb_data` Docker volume. It is encrypted with
+  `store.encryptionKey`, so changing the key means starting from a fresh volume
+  (`docker compose -f local-stack/docker-compose.yml down -v`).
 - JIT endpoints are served under `/api/jit/` by the combined management server
   (same origin as `/api/` — no separate proxy or sidecar needed).
 - To pick up dashboard source changes: rebuild the dashboard image (step 2) then
